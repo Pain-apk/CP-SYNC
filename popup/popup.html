@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=360">
+  <title>CP Sync</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ── State 1: Not Authenticated ──────────────────────────── -->
+  <div id="state-unauth" class="state hidden">
+    <div class="header">
+      <img src="../icons/icon48.png" alt="CP Sync" class="logo">
+      <h1>CP Sync</h1>
+      <p class="tagline">Sync your CP solutions to GitHub</p>
+    </div>
+    <div class="card">
+      <p class="info-text">Connect your GitHub account to start syncing your accepted solutions automatically.</p>
+      <button id="btn-authorize" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Authorize with GitHub
+      </button>
+    </div>
+    <div class="platforms-preview">
+      <span class="platform-tag lc">LeetCode</span>
+      <span class="platform-tag hr">HackerRank</span>
+      <span class="platform-tag cc">CodeChef</span>
+    </div>
+    <button id="btn-reset-unauth" class="btn btn-danger btn-sm">Reset Extension</button>
+  </div>
+
+  <!-- ── State 2: Authenticated, No Repo ─────────────────────── -->
+  <div id="state-no-repo" class="state hidden">
+    <div class="header">
+      <img src="../icons/icon48.png" alt="CP Sync" class="logo">
+      <h1>CP Sync</h1>
+    </div>
+    <div class="card">
+      <div class="user-badge">
+        <span class="dot dot-green"></span>
+        <span id="display-username-norep">Connected</span>
+      </div>
+      <p class="info-text">Set up a repository to start syncing.</p>
+      <button id="btn-setup" class="btn btn-primary">Get Started</button>
+    </div>
+    <button id="btn-reset-norep" class="btn btn-danger btn-sm">Reset Extension</button>
+  </div>
+
+  <!-- ── State 3: Fully Configured ───────────────────────────── -->
+  <div id="state-active" class="state hidden">
+    <div class="header compact">
+      <img src="../icons/icon48.png" alt="CP Sync" class="logo-sm">
+      <div>
+        <h1>CP Sync</h1>
+        <div class="user-badge">
+          <span class="dot dot-green"></span>
+          <span id="display-username"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="repo-link">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" opacity="0.6"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5zm10.5-1h-8a1 1 0 00-1 1v6.708A2.486 2.486 0 014.5 9h8.5z"/></svg>
+      <a id="repo-url" href="#" target="_blank" rel="noopener"></a>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Solved</span>
+      </div>
+      <div class="stat-card easy">
+        <span class="stat-number" id="stat-easy">0</span>
+        <span class="stat-label">Easy</span>
+      </div>
+      <div class="stat-card medium">
+        <span class="stat-number" id="stat-medium">0</span>
+        <span class="stat-label">Medium</span>
+      </div>
+      <div class="stat-card hard">
+        <span class="stat-number" id="stat-hard">0</span>
+        <span class="stat-label">Hard</span>
+      </div>
+    </div>
+
+    <!-- Platform Breakdown -->
+    <div class="platform-stats">
+      <div class="plat-stat">
+        <span class="platform-tag lc">LeetCode</span>
+        <span class="plat-count" id="plat-leetcode">0</span>
+      </div>
+      <div class="plat-stat">
+        <span class="platform-tag hr">HackerRank</span>
+        <span class="plat-count" id="plat-hackerrank">0</span>
+      </div>
+      <div class="plat-stat">
+        <span class="platform-tag cc">CodeChef</span>
+        <span class="plat-count" id="plat-codechef">0</span>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div id="recent-section" class="recent-section hidden">
+      <h3>Recent Syncs</h3>
+      <ul id="recent-list" class="recent-list"></ul>
+    </div>
+
+    <button id="btn-unlink" class="btn btn-danger btn-sm">Unlink Repository</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

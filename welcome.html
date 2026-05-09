@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP Sync — Setup</title>
+  <link rel="stylesheet" href="welcome.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- ── Header ────────────────────────────────────────────── -->
+    <div class="hero">
+      <img src="icons/icon128.png" alt="CP Sync" class="hero-logo">
+      <h1>CP Sync</h1>
+      <p class="subtitle">Automatically sync your code from LeetCode, HackerRank & CodeChef to GitHub</p>
+    </div>
+
+    <!-- ── Setup Card ────────────────────────────────────────── -->
+    <div class="setup-card">
+      <h2>Set Up Your Repository</h2>
+      <p class="desc">Choose where to push your solutions.</p>
+
+      <!-- Toggle: New vs Existing -->
+      <div class="toggle-group">
+        <button id="toggle-new" class="toggle-btn active">Create New Repo</button>
+        <button id="toggle-existing" class="toggle-btn">Link Existing</button>
+      </div>
+
+      <!-- New Repo Form -->
+      <div id="form-new" class="form-section">
+        <label for="new-repo-name">Repository Name</label>
+        <input type="text" id="new-repo-name" placeholder="e.g. cp-solutions" autocomplete="off">
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="new-repo-private" checked>
+          <label for="new-repo-private">Private repository</label>
+        </div>
+
+        <button id="btn-create" class="btn btn-primary">
+          <span class="btn-text">Create & Link Repository</span>
+          <span class="btn-loader hidden">
+            <svg class="spinner" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="0.8s" repeatCount="indefinite"/></circle></svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Existing Repo Form -->
+      <div id="form-existing" class="form-section hidden">
+        <label for="existing-repo-select">Select Repository</label>
+        <select id="existing-repo-select">
+          <option value="">Loading repositories...</option>
+        </select>
+
+        <button id="btn-link" class="btn btn-primary">
+          <span class="btn-text">Link Repository</span>
+          <span class="btn-loader hidden">
+            <svg class="spinner" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="0.8s" repeatCount="indefinite"/></circle></svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Status Message -->
+      <div id="status-msg" class="status-msg hidden"></div>
+    </div>
+
+    <!-- ── Success Card ──────────────────────────────────────── -->
+    <div id="success-card" class="setup-card success-card hidden">
+      <div class="success-icon">✅</div>
+      <h2>You're All Set!</h2>
+      <p class="desc">Your solutions will now automatically sync to GitHub.</p>
+      <div id="linked-repo" class="linked-repo"></div>
+      <div class="how-it-works">
+        <h3>How it works</h3>
+        <ol>
+          <li>Solve a problem on <strong>LeetCode</strong>, <strong>HackerRank</strong>, or <strong>CodeChef</strong></li>
+          <li>When your submission is <strong>Accepted</strong>, CP Sync detects it</li>
+          <li>Your code + a README are <strong>automatically pushed</strong> to your GitHub repo</li>
+          <li>Click the extension icon to see your <strong>stats</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="footer">
+      Made with ❤️ for competitive programmers
+    </p>
+  </div>
+
+  <script src="welcome.js"></script>
+</body>
+</html>

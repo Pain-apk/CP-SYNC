@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "CP Sync",
+  "description": "Auto-push accepted solutions from LeetCode, HackerRank & CodeChef to GitHub",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon48.png",
+    "default_title": "CP Sync — Sync your CP solutions to GitHub"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://github.com/*",
+    "https://leetcode.com/*",
+    "https://www.hackerrank.com/*",
+    "https://www.codechef.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content-scripts/utils.js", "content-scripts/leetcode.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.hackerrank.com/challenges/*/problem*",
+        "https://www.hackerrank.com/contests/*/challenges/*"
+      ],
+      "js": ["content-scripts/utils.js", "content-scripts/hackerrank.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.codechef.com/problems/*",
+        "https://www.codechef.com/submit/*",
+        "https://www.codechef.com/*/problems/*"
+      ],
+      "js": ["content-scripts/utils.js", "content-scripts/codechef.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content-scripts/authorize.js"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
